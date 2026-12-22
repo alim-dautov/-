@@ -1,5 +1,5 @@
 // Работа без интернета: сразу отдаём из кэша, в фоне обновляем.
-const CACHE='risovalka-4';
+const CACHE='risovalka-5';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','sounds/voice.mp3','sounds/spray.mp3','sounds/pencil.mp3','sounds/crayon.mp3','sounds/water.mp3'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('risovalka-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
